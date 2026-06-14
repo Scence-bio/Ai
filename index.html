@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solved Embryology Exam Questions & AI Lab</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .font-inter { font-family: 'Inter', sans-serif; }
+        .font-kurdish { font-family: 'Noto Sans Arabic', sans-serif; }
+        
+        .answer-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .answer-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -10px rgba(59, 130, 246, 0.25);
+        }
+        
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Direction control for Kurdish text */
+        .dir-rtl {
+            direction: rtl;
+        }
+
+        /* Tab Transition Effect */
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(59, 130, 246, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #3b82f6;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-inter flex flex-col">
+
+    <!-- Top Premium Banner -->
+    <header class="bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-950 text-white shadow-xl relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.15),transparent_50%)]"></div>
+        <div class="max-w-6xl mx-auto px-6 py-10 md:py-14 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div>
+                    <span class="bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-widest inline-flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap"></i> University of Raparin | College of Science
+                    </span>
+                    <h1 class="text-3xl md:text-5xl font-extrabold mt-4 font-inter tracking-tight leading-tight">
+                        Human Embryology <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-300">AI-Enhanced Hub</span>
+                    </h1>
+                    <p class="text-slate-300 mt-3 font-kurdish text-sm md:text-base leading-relaxed max-w-2xl">
+                        ڕێبەری چارەسەرکراوی پێشکەوتوو بە بەکارهێنانی ژیریی دەستکرد (Gemini API) بۆ خوێندکارانی بەشی بایۆلۆجی.
+                    </p>
+                </div>
+                <div class="glass-panel text-slate-900 rounded-2xl p-5 border border-white/20 shadow-lg min-w-[240px] relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 rounded-full blur-xl"></div>
+                    <div>
+                        <div class="text-[10px] text-blue-600 uppercase font-extrabold tracking-wider font-inter flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Authorized Course Instructor
+                        </div>
+                        <div class="font-extrabold text-xl mt-1 text-slate-950 font-inter">Zana H. Ibrahim</div>
+                        <div class="text-xs text-slate-600 font-kurdish mt-1">مامۆستای زانکۆ و خوێندکاری دکتۆرا</div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200/60 flex items-center justify-between text-xs text-slate-500">
+                        <span><i class="fa-solid fa-book-bookmark mr-1"></i> Stage 2 Biology</span>
+                        <span class="bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-bold font-inter text-[10px]">Lect. 1-3</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Interactive Navigation Tabs -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex overflow-x-auto gap-1 py-3 no-scrollbar scroll-smooth">
+                <button onclick="switchTab('solved-guide')" id="btn-solved-guide" class="nav-tab active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 inline-flex items-center gap-2 bg-blue-50 text-blue-700">
+                    <i class="fa-solid fa-book-open"></i> Solved Study Guide
+                </button>
+                <button onclick="switchTab('ai-chat')" id="btn-ai-chat" class="nav-tab px-5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all duration-200 inline-flex items-center gap-2">
+                    <i class="fa-solid fa-comments"></i> AI Tutor Office Hours
+                </button>
+                <button onclick="switchTab('ai-exam')" id="btn-ai-exam" class="nav-tab px-5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all duration-200 inline-flex items-center gap-2">
+                    <i class="fa-solid fa-file-signature"></i> Practice Exam Lab
+                </button>
+                <button onclick="switchTab('ai-visuals')" id="btn-ai-visuals" class="nav-tab px-5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all duration-200 inline-flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Embryo Visualizer
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl w-full mx-auto px-6 py-8 flex-grow">
+        
+        <!-- =================== TAB 1: SOLVED STUDY GUIDE =================== -->
+        <div id="solved-guide" class="tab-content active space-y-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-blue-50/50 border border-blue-100 p-4 rounded-2xl mb-2">
+                <div>
+                    <h3 class="font-bold text-slate-900 text-base">Verified Academic Curriculum Q&A</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Approved explanations mapped to Raparin Stage 2 Lectures.</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="bg-white px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 shadow-sm border border-slate-200"><i class="fa-solid fa-file-pdf text-red-500 mr-1"></i> Lect. 1.pdf</span>
+                    <span class="bg-white px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 shadow-sm border border-slate-200"><i class="fa-solid fa-file-pdf text-red-500 mr-1"></i> Lect. 2.pdf</span>
+                    <span class="bg-white px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 shadow-sm border border-slate-200"><i class="fa-solid fa-file-pdf text-red-500 mr-1"></i> Lect. 3.pdf</span>
+                </div>
+            </div>
+
+            <!-- Question 1 Card -->
+            <section class="answer-card bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8">
+                <div class="flex flex-col md:flex-row justify-between items-start gap-4">
+                    <div class="flex items-start gap-4">
+                        <span class="flex-shrink-0 bg-blue-100 text-blue-700 text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">01</span>
+                        <div>
+                            <h2 class="text-lg md:text-xl font-bold text-slate-900">What is the difference between growth and differentiation?</h2>
+                            <span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 text-xs font-semibold px-2.5 py-1 rounded-full mt-2 font-kurdish">
+                                <i class="fa-solid fa-scale-balanced text-[10px]"></i> جیاوازی (Difference) | Lect. 1.pdf
+                            </span>
+                        </div>
+                    </div>
+                    <button onclick="speakText(this, 'Growth is a quantitative change representing an increase in the size of cells or tissues. Differentiation is a qualitative change where cells undergo structural changes to perform specialized functions.')" class="bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 font-semibold text-xs py-2 px-3.5 rounded-xl flex items-center gap-2 transition duration-200">
+                        <i class="fa-solid fa-volume-high"></i> Listen (TTS)
+                    </button>
+                </div>
+                
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 pt-5 border-t border-slate-100">
+                    <!-- English Version -->
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <h3 class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-2">Scientific Explanation (English)</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            <strong>Growth</strong> is a <span class="text-indigo-600 font-semibold">quantitative change</span> representing an increase in the bulk/size of cells or tissues. It occurs through synthesizing new protoplasm during the cell cycle (G1, S, G2) or cell multiplication via mitotic divisions. It has four types: multiplicative, auxetic, accretionary, and appositional.
+                        </p>
+                        <p class="text-sm text-slate-600 leading-relaxed mt-3">
+                            <strong>Differentiation</strong> is a <span class="text-indigo-600 font-semibold">qualitative change</span> where cells undergo structural changes to perform an assigned, specialized function. It is classified into chemodifferentiation, histodifferentiation, organodifferentiation, and functional differentiation.
+                        </p>
+                    </div>
+                    <!-- Kurdish Version -->
+                    <div class="border-l-4 border-emerald-500 pl-4 font-kurdish dir-rtl">
+                        <h3 class="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">ڕوونکردنەوەی زانستی (کوردی)</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            <strong>گەشەکردن (Growth):</strong> گۆڕانکارییەکی <span class="text-indigo-600 font-semibold">چەندێتییە (Quantitative)</span>، واتا زیادبوونی قەبارە و بارستەی خانە یان شانەکان. ئەمەش بەهۆی دروستکردنی پڕۆتۆپلازمی نوێ لە خولی خانەدا یان زیادبوونی ژمارەی خانەکان بە دابەشبوونی مایتۆسی ڕوودەدات.
+                        </p>
+                        <p class="text-sm text-slate-600 leading-relaxed mt-3">
+                            <strong>جیاوازبوونەوە (Differentiation):</strong> گۆڕانکارییەکی <span class="text-indigo-600 font-semibold">چۆنایەتییە (Qualitative)</span> لە پێکهاتەی خانەکاندا بە مەبەستی ئەنجامدانی فەرمانێکی تایبەت و دیاریکراو.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Question 2 Card -->
+            <section class="answer-card bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8">
+                <div class="flex flex-col md:flex-row justify-between items-start gap-4">
+                    <div class="flex items-start gap-4">
+                        <span class="flex-shrink-0 bg-blue-100 text-blue-700 text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">02</span>
+                        <div>
+                            <h2 class="text-lg md:text-xl font-bold text-slate-900">Describe the phases of fertilization.</h2>
+                            <span class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 text-xs font-semibold px-2.5 py-1 rounded-full mt-2 font-kurdish">
+                                <i class="fa-solid fa-hourglass-start text-[10px]"></i> ڕوونکردنەوە (Explanation) | Lect. 2.pdf
+                            </span>
+                        </div>
+                    </div>
+                    <button onclick="speakText(this, 'Fertilization proceeds in three phases: penetration of the corona radiata, penetration of the zona pellucida, and fusion of the oocyte and sperm cell membranes.')" class="bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 font-semibold text-xs py-2 px-3.5 rounded-xl flex items-center gap-2 transition duration-200">
+                        <i class="fa-solid fa-volume-high"></i> Listen (TTS)
+                    </button>
+                </div>
+                
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 pt-5 border-t border-slate-100">
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <h3 class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-2">Scientific Explanation (English)</h3>
+                        <p class="text-sm text-slate-600 mb-3">Fertilization proceeds in <span class="text-indigo-600 font-semibold">three distinct phases</span> once capacitated sperm reach the ampulla of the uterine tube:</p>
+                        <ul class="text-sm text-slate-600 space-y-3">
+                            <li><strong>Phase 1: Penetration of the Corona Radiata:</strong> Only capacitated spermatozoa can freely pass through this outer barrier of follicle cells.</li>
+                            <li><strong>Phase 2: Penetration of the Zona Pellucida:</strong> Glycoproteins trigger the <em>acrosome reaction</em>, releasing acrosin- and trypsin-like enzymes that dissolve the zona pellucida.</li>
+                            <li><strong>Phase 3: Fusion of the Oocyte and Sperm Cell Membranes:</strong> The cell membranes of both gametes fuse, letting the male nucleus enter.</li>
+                        </ul>
+                    </div>
+                    <div class="border-l-4 border-amber-500 pl-4 font-kurdish dir-rtl">
+                        <h3 class="text-xs font-bold text-amber-700 uppercase tracking-wider mb-2">ڕوونکردنەوەی زانستی (کوردی)</h3>
+                        <p class="text-sm text-slate-600 mb-3">پیتاندن بە <span class="text-indigo-600 font-semibold">سێ قۆناغی سەرەکیدا</span> تێدەپەڕێت کاتێک سپێرمی چالاکبوو دەگاتە ئەمپوڵای جۆگەی فالوپ:</p>
+                        <ul class="text-sm text-slate-600 space-y-3">
+                            <li><strong>قۆناغی ١ (بڕینی کۆرۆنا ڕادیاتا):</strong> تەنها ئەو سپێرمانەی پرۆسەی (Capacitation)یان بەسەردا هاتووە دەتوانن لەم بەرگرییە دەرەکییە تێپەڕن.</li>
+                            <li><strong>قۆناغی ٢ (بڕینی زۆنا پێلوسیدا):</strong> هۆکارەکانی زۆنا پێلوسیدا کارلێکی (Acrosome reaction) چالاک دەکەن بۆ توانەوەی ئەم چینە.</li>
+                            <li><strong>قۆناغی ٣ (یەکگرتنی پەردەکان):</strong> پەردەی هەردوو خانەکە یەکدەگرن و ناوکی نێرینە دەچێتە ناو هێلکۆکەکەوە.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Question 3 Card -->
+            <section class="answer-card bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 md:p-8">
+                <div class="flex flex-col md:flex-row justify-between items-start gap-4">
+                    <div class="flex items-start gap-4">
+                        <span class="flex-shrink-0 bg-blue-100 text-blue-700 text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">03</span>
+                        <div>
+                            <h2 class="text-lg md:text-xl font-bold text-slate-900">What are the derivatives of the three primary germ layers?</h2>
+                            <span class="inline-flex items-center gap-1 bg-purple-50 text-purple-700 text-xs font-semibold px-2.5 py-1 rounded-full mt-2 font-kurdish">
+                                <i class="fa-solid fa-layer-group text-[10px]"></i> دەرهاویشتەکان (Derivatives) | Lect. 3.pdf
+                            </span>
+                        </div>
+                    </div>
+                    <button onclick="speakText(this, 'The ectoderm forms nervous systems and skin. The mesoderm forms bones, muscles, and blood. The endoderm forms linings of the gastrointestinal and respiratory tracts.')" class="bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 font-semibold text-xs py-2 px-3.5 rounded-xl flex items-center gap-2 transition duration-200">
+                        <i class="fa-solid fa-volume-high"></i> Listen (TTS)
+                    </button>
+                </div>
+                
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 pt-5 border-t border-slate-100">
+                    <div class="border-l-4 border-blue-500 pl-4 text-sm text-slate-600">
+                        <h3 class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-3">Germ Layer Derivatives (English)</h3>
+                        <ul class="space-y-3">
+                            <li><strong>1. Ectoderm (Outer Layer):</strong> Nervous Systems (CNS & PNS), sensory epithelium of ear, nose, eye; skin (hair/nails); pituitary, mammary, sweat glands; and tooth enamel.</li>
+                            <li><strong>2. Mesoderm (Middle Layer):</strong> Somites (muscle, cartilage, bone, dermis); urogenital structures; blood and blood vessels.</li>
+                            <li><strong>3. Endoderm (Inner Layer):</strong> Epithelial lining of GI tract, respiratory tract, urinary bladder, urethra; and parenchyma of thyroid, liver, and pancreas.</li>
+                        </ul>
+                    </div>
+                    <div class="border-l-4 border-purple-500 pl-4 font-kurdish text-sm text-slate-600 dir-rtl">
+                        <h3 class="text-xs font-bold text-purple-700 uppercase tracking-wider mb-3">دەرهاویشتەکان (کوردی)</h3>
+                        <ul class="space-y-3">
+                            <li><strong>١. ئیکتۆدێرم (Ectoderm):</strong> کۆئەندامی دەمار، شانەی هەستیاری گوێ و لووت و چاو، پێست و موو و نینۆک، ڕژێنەکان و چینی مینای ددان دروست دەکات.</li>
+                            <li><strong>٢. میزۆدێرم (Mesoderm):</strong> سۆمایتەکان (کۆئەندامی ئێسک و ماسولکە)، کۆئەندامی میز و زاوزێ، خوێن و لوولەکانی خوێن پێکدەهێنێت.</li>
+                            <li><strong>٣. ئیندۆدێرم (Endoderm):</strong> ناوپۆشی کۆئەندامی هەرس، کۆئەندامی هەناسەدان، میزڵدان، و بەشی سەرەکی جگەر و پەنکریاس دروست دەکات.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- =================== TAB 2: AI TUTOR OFFICE HOURS =================== -->
+        <div id="ai-chat" class="tab-content">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Sidebar Instructors panel -->
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-indigo-900 to-blue-950 text-white p-6 rounded-2xl shadow-md border border-white/10">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-500/30 border border-blue-500/50 flex items-center justify-center text-xl text-blue-200">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Zana H. Ibrahim</h4>
+                                <p class="text-xs text-blue-300">Embryology Specialist</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-4 leading-relaxed font-kurdish">
+                            خوێندکارە ئازیزەکانم، لێرەدا دەتوانن هەر پرسیارێکی زیاتر لەسەر وانەکانی یەکەم تا سێیەم بکەن. بە هاوکاری ژیریی دەستکرد بە کوردی و ئینگلیزی وەڵامتان دەدەمەوە.
+                        </p>
+                        <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap gap-1.5">
+                            <span class="bg-white/10 text-[10px] text-blue-200 px-2 py-0.5 rounded">Lect. 1.pdf</span>
+                            <span class="bg-white/10 text-[10px] text-blue-200 px-2 py-0.5 rounded">Lect. 2.pdf</span>
+                            <span class="bg-white/10 text-[10px] text-blue-200 px-2 py-0.5 rounded">Lect. 3.pdf</span>
+                        </div>
+                    </div>
+
+                    <!-- Preconfigured quick query buttons -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <h5 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Quick Study Prompts</h5>
+                        <div class="space-y-2">
+                            <button onclick="setPrompt('Explain the difference between vasculogenesis and angiogenesis in Lecture 3.')" class="w-full text-left text-xs bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-800 p-2.5 rounded-lg transition border border-slate-200/80 font-medium">
+                                <i class="fa-solid fa-circle-question mr-1 text-blue-500"></i> Vasculogenesis vs Angiogenesis
+                            </button>
+                            <button onclick="setPrompt('Explain cell potency types from Lecture 1.')" class="w-full text-left text-xs bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-800 p-2.5 rounded-lg transition border border-slate-200/80 font-medium">
+                                <i class="fa-solid fa-circle-question mr-1 text-blue-500"></i> Cellular Potency (Lecture 1)
+                            </button>
+                            <button onclick="setPrompt('What is abnormal implantation? Mention ectopic pregnancy places.')" class="w-full text-left text-xs bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-800 p-2.5 rounded-lg transition border border-slate-200/80 font-medium">
+                                <i class="fa-solid fa-circle-question mr-1 text-blue-500"></i> Ectopic Pregnancy locations
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Live Chat Terminal -->
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[550px] overflow-hidden">
+                    <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex justify-between items-center">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                            <span class="text-sm font-bold text-slate-800">Bilingual Office Hours Active</span>
+                        </div>
+                        <button onclick="clearChat()" class="text-xs text-red-600 hover:text-red-800 font-semibold transition flex items-center gap-1">
+                            <i class="fa-solid fa-trash-can"></i> Clear Chat
+                        </button>
+                    </div>
+
+                    <!-- Message Feed -->
+                    <div id="chat-messages" class="flex-grow p-6 overflow-y-auto space-y-4 font-inter text-sm scroll-smooth">
+                        <!-- Welcome message -->
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-extrabold flex-shrink-0">Z</div>
+                            <div class="bg-slate-100 p-4 rounded-2xl rounded-tl-none max-w-[85%]">
+                                <p class="font-bold text-xs text-blue-900 mb-1">Zana H. Ibrahim</p>
+                                <p class="text-slate-700">Hello Stage 2 Biology students! Welcome to my AI-powered workspace. Ask me any question referencing <strong>Lect. 1.pdf, Lect. 2.pdf,</strong> or <strong>Lect. 3.pdf</strong>.</p>
+                                <p class="text-xs text-slate-500 mt-2 font-kurdish dir-rtl">بۆ پرسیارەکانی دەرسەکانی ١، ٢، و ٣ لێرەم بۆ ڕوونکردنەوە بە زمانی ئینگلیزی و کوردی.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Console -->
+                    <div class="p-4 border-t border-slate-200 bg-slate-50">
+                        <form id="chat-form" onsubmit="handleChatSubmit(event)" class="flex gap-2">
+                            <input id="chat-input" type="text" placeholder="Type your embryology query..." class="flex-grow bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 transition" required />
+                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl px-5 py-3 transition flex items-center gap-1.5 shadow-sm">
+                                <span>Send</span> <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- =================== TAB 3: PRACTICE EXAM LAB =================== -->
+        <div id="ai-exam" class="tab-content">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 max-w-4xl mx-auto">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <span class="bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest"><i class="fa-solid fa-vial mr-1"></i> Interactive Exam Simulation</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-3">Dynamic Mock Exam Lab</h2>
+                    <p class="text-sm text-slate-500 mt-2">Generate a random 5-question exam with customized styles (Definitions, Explanations, Differences) derived straight from Lecture PDF files.</p>
+                </div>
+
+                <div class="flex justify-center mb-8" id="exam-config-panel">
+                    <button onclick="generateMockExam()" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-3.5 px-8 rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate New Exam (35 Marks)
+                    </button>
+                </div>
+
+                <!-- Live Loader -->
+                <div id="exam-loader" class="hidden flex flex-col items-center justify-center py-12">
+                    <div class="spinner mb-4"></div>
+                    <p class="text-sm font-semibold text-slate-700">Zana Ibrahim is drafting your personalized exam questions...</p>
+                    <p class="text-xs text-slate-400 mt-1 font-kurdish">چاوەڕوانبن، دەرتی تاقیکردنەوەکە دروست دەکرێت...</p>
+                </div>
+
+                <!-- Exam Content Area -->
+                <form id="exam-form" onsubmit="gradeMockExam(event)" class="hidden space-y-6">
+                    <div id="exam-questions-container" class="space-y-6"></div>
+                    
+                    <div class="pt-6 border-t border-slate-200 flex justify-between items-center">
+                        <button type="button" onclick="resetExam()" class="text-sm font-bold text-slate-600 hover:text-slate-800"><i class="fa-solid fa-rotate-left mr-1"></i> Start Over</button>
+                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-xl shadow-md transition flex items-center gap-1">
+                            Submit & Grade <i class="fa-solid fa-check-double ml-1"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Exam Grading Summary Overlay -->
+                <div id="exam-result-panel" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-6 mt-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div id="result-icon-container" class="w-12 h-12 rounded-full flex items-center justify-center text-xl"></div>
+                        <div>
+                            <h3 class="font-extrabold text-lg text-slate-900">Grading Report Card</h3>
+                            <p id="result-score-text" class="text-sm font-bold text-indigo-700"></p>
+                        </div>
+                    </div>
+                    <div id="result-feedback-details" class="text-sm text-slate-600 space-y-4"></div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- =================== TAB 4: EMBRYO VISUALIZER =================== -->
+        <div id="ai-visuals" class="tab-content">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 max-w-4xl mx-auto">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <span class="bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest"><i class="fa-solid fa-image mr-1"></i> Scientific Graphics Studio</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-3">AI Embryological Schematic Visualizer</h2>
+                    <p class="text-sm text-slate-500 mt-2">Generate realistic, medical-grade schematic sketches or diagrams representing processes covered in Lectures 1 to 3 (powered by Imagen 4.0).</p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="flex flex-col md:flex-row gap-2">
+                        <input id="visualizer-input" type="text" placeholder="e.g. A clear labeled diagram showing blastocyst inner cell mass and trophoblast cells..." class="flex-grow bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 transition" />
+                        <button onclick="generateVisualDiagram()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl px-6 py-3 transition flex items-center justify-center gap-2 whitespace-nowrap">
+                            <i class="fa-solid fa-paint-brush"></i> Generate Schematic
+                        </button>
+                    </div>
+
+                    <!-- Preset Graphic Prompts -->
+                    <div class="flex flex-wrap gap-2 justify-center">
+                        <button onclick="setVisualPrompt('A medical textbook illustration of the bilaminar embryonic disc with epiblast, hypoblast, and amniotic cavity, clearly annotated.')" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs py-1.5 px-3 rounded-lg transition">Bilaminar Disc</button>
+                        <button onclick="setVisualPrompt('A highly stylized sci-fi schematic layout showing a totipotent zygote compared with a pluripotent embryoblast.')" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs py-1.5 px-3 rounded-lg transition">Potency Comparison</button>
+                        <button onclick="setVisualPrompt('Detailed structure of the early morula 16-cell stage showing tight junctions and blastomeres.')" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs py-1.5 px-3 rounded-lg transition">Morula structure</button>
+                    </div>
+
+                    <!-- Dynamic Visualizer Canvas Wrapper -->
+                    <div id="visualizer-output-box" class="border-2 border-dashed border-slate-200 rounded-2xl min-h-[350px] flex flex-col items-center justify-center p-6 bg-slate-50/50">
+                        <div id="visualizer-initial" class="text-center text-slate-400">
+                            <i class="fa-solid fa-images text-5xl mb-4 text-slate-300"></i>
+                            <p class="text-sm font-semibold">Enter a prompt above to generate a textbook graphic illustration</p>
+                            <p class="text-xs mt-1">Renderings adapt accurately to the biology curriculum.</p>
+                        </div>
+
+                        <!-- Spinner for Visualizer -->
+                        <div id="visualizer-spinner" class="hidden flex flex-col items-center">
+                            <div class="spinner mb-4"></div>
+                            <p class="text-sm font-semibold text-slate-700">Gemini Canvas is drawing your requested medical diagram...</p>
+                            <p class="text-xs text-slate-400 mt-1">خشتەی زانستی دەردەکێشرێت...</p>
+                        </div>
+
+                        <!-- Rendered Image Frame -->
+                        <img id="visualizer-img" class="hidden max-w-full rounded-xl shadow-lg border border-slate-200 max-h-[500px]" alt="Embryological diagram placeholder" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-center text-xs mt-auto">
+        <p class="font-kurdish text-sm mb-2 text-slate-300">سەرکەوتن بۆ هەموو خوێندکارانی ئازیزی زانکۆی ڕاپەڕین ئاواتمانە.</p>
+        <p>&copy; 2026 Raparin University Science College. Created for Biology 2nd Stage Students under Lect. Zana H. Ibrahim.</p>
+    </footer>
+
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.className = "nav-tab px-5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all duration-200 inline-flex items-center gap-2";
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            const clickedBtn = document.getElementById('btn-' + tabId);
+            clickedBtn.className = "nav-tab active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 inline-flex items-center gap-2 bg-blue-50 text-blue-700";
+        }
+
+        /* ------------------ API UTILITIES & CONFIGURATIONS ------------------ */
+        // Canvas runtime automatically maps the API key if left blank. Keep as-is.
+        const apiKey = "";
+        
+        // Exponential backoff logic helper
+        async function fetchWithRetry(url, options, maxRetries = 3) {
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return response;
+                    if (response.status === 429) {
+                        console.debug(`Rate limit reached (429). Retrying in ${delay}ms...`);
+                    } else {
+                        throw new Error(`HTTP Error Status: ${response.status}`);
+                    }
+                } catch (err) {
+                    if (i === maxRetries - 1) throw err;
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+            throw new Error("Unable to contact the AI backend after multiple retries.");
+        }
+
+
+        /* ------------------ TEXT TO SPEECH (GEMINI TTS) ------------------ */
+        async function speakText(buttonEl, text) {
+            const originalHTML = buttonEl.innerHTML;
+            buttonEl.innerHTML = `<i class="fa-solid fa-circle-notch animate-spin"></i> Generating Voice...`;
+            buttonEl.disabled = true;
+
+            const voiceModel = "gemini-2.5-flash-preview-tts";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${voiceModel}:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{
+                    parts: [{ text: `Read cleanly in a highly professional and informative voice, spelling out any biological terms precisely: ${text}` }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: "Zephyr" } // Bright scientific persona
+                        }
+                    }
+                }
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const base64Audio = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (base64Audio && mimeType && mimeType.startsWith("audio/")) {
+                    const sampleRateMatch = mimeType.match(/rate=(\d+)/);
+                    const sampleRate = sampleRateMatch ? parseInt(sampleRateMatch[1], 10) : 24000; // default to Gemini 24kHz
+
+                    const rawBytes = base64ToArrayBuffer(base64Audio);
+                    const pcm16 = new Int16Array(rawBytes);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+
+                    const audio = new Audio(audioUrl);
+                    audio.play();
+
+                    buttonEl.innerHTML = `<i class="fa-solid fa-volume-high animate-pulse text-indigo-600"></i> Speaking...`;
+                    audio.onended = () => {
+                        buttonEl.innerHTML = originalHTML;
+                        buttonEl.disabled = false;
+                    };
+                } else {
+                    throw new Error("Invalid audio response formatting from Gemini TTS");
+                }
+            } catch (err) {
+                console.error("TTS Failed: ", err);
+                buttonEl.innerHTML = `<i class="fa-solid fa-circle-exclamation text-red-500"></i> Error`;
+                setTimeout(() => {
+                    buttonEl.innerHTML = originalHTML;
+                    buttonEl.disabled = false;
+                }, 2000);
+            }
+        }
+
+        // Helper: Convert base64 to array buffer
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        // Helper: Convert raw PCM 16-bit to a WAV container file
+        function pcmToWav(pcm16, sampleRate) {
+            const buffer = new ArrayBuffer(44 + pcm16.length * 2);
+            const view = new DataView(buffer);
+
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + pcm16.length * 2, true);
+            writeString(view, 8, 'WAVE');
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true); // Linear PCM
+            view.setUint16(22, 1, true); // Mono channel
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true); // Byte rate
+            view.setUint16(32, 2, true); // Block align
+            view.setUint16(34, 16, true); // Bits per sample
+            writeString(view, 36, 'data');
+            view.setUint32(40, pcm16.length * 2, true);
+
+            for (let i = 0; i < pcm16.length; i++) {
+                view.setInt16(44 + i * 2, pcm16[i], true);
+            }
+
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+
+
+        /* ------------------ BILINGUAL OFFICE HOURS CHAT ------------------ */
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        let sessionHistory = [];
+
+        function setPrompt(promptText) {
+            chatInput.value = promptText;
+            chatInput.focus();
+        }
+
+        function clearChat() {
+            chatMessages.innerHTML = `
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-extrabold flex-shrink-0">Z</div>
+                    <div class="bg-slate-100 p-4 rounded-2xl rounded-tl-none max-w-[85%]">
+                        <p class="font-bold text-xs text-blue-900 mb-1">Zana H. Ibrahim</p>
+                        <p class="text-slate-700">Hello Stage 2 Biology students! Welcome to my AI-powered workspace. Ask me any question referencing <strong>Lect. 1.pdf, Lect. 2.pdf,</strong> or <strong>Lect. 3.pdf</strong>.</p>
+                        <p class="text-xs text-slate-500 mt-2 font-kurdish dir-rtl">بۆ پرسیارەکانی دەرسەکانی ١، ٢، و ٣ لێرەم بۆ ڕوونکردنەوە بە زمانی ئینگلیزی و کوردی.</p>
+                    </div>
+                </div>
+            `;
+            sessionHistory = [];
+        }
+
+        async function handleChatSubmit(event) {
+            event.preventDefault();
+            const prompt = chatInput.value.trim();
+            if (!prompt) return;
+
+            // Render User bubble
+            const userBubble = document.createElement('div');
+            userBubble.className = "flex gap-3 justify-end";
+            userBubble.innerHTML = `
+                <div class="bg-blue-600 text-white p-4 rounded-2xl rounded-tr-none max-w-[85%]">
+                    <p class="text-xs font-bold text-blue-200 mb-1">You (Stage 2 Student)</p>
+                    <p>${escapeHTML(prompt)}</p>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-extrabold flex-shrink-0">S</div>
+            `;
+            chatMessages.appendChild(userBubble);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            chatInput.value = "";
+
+            // Render Loader bubble for AI response
+            const aiLoaderBubble = document.createElement('div');
+            aiLoaderBubble.className = "flex gap-3";
+            const uniqueId = "ai-load-" + Date.now();
+            aiLoaderBubble.id = uniqueId;
+            aiLoaderBubble.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-extrabold flex-shrink-0">Z</div>
+                <div class="bg-slate-100 p-4 rounded-2xl rounded-tl-none max-w-[85%] flex items-center gap-2">
+                    <i class="fa-solid fa-circle-notch animate-spin text-blue-600"></i>
+                    <span class="text-xs text-slate-500">Instructor Zana is drafting a response...</span>
+                </div>
+            `;
+            chatMessages.appendChild(aiLoaderBubble);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Call Gemini Flash API
+            const model = "gemini-3-flash-preview";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+            
+            const systemPrompt = `
+                You are Instructor Zana H. Ibrahim, a highly knowledgeable Embryology lecturer with 10 years of experience.
+                You are currently teaching Stage 2 Biology students at the University of Raparin College of Science.
+                Your tone is encouraging, academically precise, authoritative yet friendly.
+                Always strictly base your answers on the contents of:
+                - Lect. 1.pdf (Introduction to Human Embryology, Growth vs Differentiation, Stem Cells types & potency, Embryonic Terminology)
+                - Lect. 2.pdf (Human Development, Gametogenesis, Fertilization, Cleavage, Blastocyst formation)
+                - Lect. 3.pdf (Second week Bilaminar Germ Disc, Implantation, Germ layer derivatives, Vasculogenesis vs Angiogenesis)
+                
+                For any query:
+                1. Provide a scientifically grounded answer in English first (highly precise biological English terminology).
+                2. Provide a clear, simplified explanation in Kurdish (Sorani dialect with Kurdish characters) right below it.
+                3. Conclude by encouraging them in their Stage 2 biology journey.
+                4. Refuse queries unrelated to biology or embryology in a polite academic manner.
+            `;
+
+            sessionHistory.push({ role: "user", parts: [{ text: prompt }] });
+
+            const payload = {
+                contents: sessionHistory,
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const textResponse = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (textResponse) {
+                    sessionHistory.push({ role: "model", parts: [{ text: textResponse }] });
+                    
+                    // Replace the loader with the real response
+                    const loader = document.getElementById(uniqueId);
+                    if (loader) {
+                        const cleanText = markdownToHTML(textResponse);
+                        loader.outerHTML = `
+                            <div class="flex gap-3">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-extrabold flex-shrink-0">Z</div>
+                                <div class="bg-slate-100 p-4 rounded-2xl rounded-tl-none max-w-[85%]">
+                                    <p class="font-bold text-xs text-blue-900 mb-1">Zana H. Ibrahim</p>
+                                    <div class="text-slate-700 leading-relaxed">${cleanText}</div>
+                                    <button onclick="speakText(this, \`${escapeTextForSpeaker(textResponse)}\`)" class="mt-3 bg-white hover:bg-indigo-50 border border-slate-200 text-slate-600 hover:text-indigo-700 font-semibold text-[11px] py-1 px-2.5 rounded-lg flex items-center gap-1.5 transition">
+                                        <i class="fa-solid fa-volume-high"></i> Play audio (TTS)
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }
+                } else {
+                    throw new Error("Empty response from AI engine");
+                }
+            } catch (err) {
+                console.error(err);
+                const loader = document.getElementById(uniqueId);
+                if (loader) {
+                    loader.innerHTML = `
+                        <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-700 font-extrabold flex-shrink-0">E</div>
+                        <div class="bg-red-50 p-4 rounded-2xl rounded-tl-none text-red-800 text-xs max-w-[85%]">
+                            <p class="font-bold"><i class="fa-solid fa-circle-exclamation mr-1"></i> Connection Interrupted</p>
+                            <p class="mt-1">I was unable to retrieve a response. Please double-check your connectivity and try again.</p>
+                        </div>
+                    `;
+                }
+            }
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+
+        /* ------------------ STRUCTURED PRACTICE EXAM ------------------ */
+        let currentExamData = [];
+
+        async function generateMockExam() {
+            const configPanel = document.getElementById('exam-config-panel');
+            const loader = document.getElementById('exam-loader');
+            const examForm = document.getElementById('exam-form');
+            const resultPanel = document.getElementById('exam-result-panel');
+
+            configPanel.classList.add('hidden');
+            resultPanel.classList.add('hidden');
+            loader.classList.remove('hidden');
+            examForm.classList.add('hidden');
+
+            const systemPrompt = "Act as University of Raparin College of Science Course Creator. Draft exactly 5 practice questions for Second Stage Embryology.";
+            const userPrompt = `
+                Create 5 custom practice exam questions based strictly on the human embryology curriculum across Lectures 1, 2 and 3.
+                We need:
+                - Question 1: Definition style (e.g. Stem Cells, Zygote, Gametogenesis)
+                - Question 2: Differentiation/Phase style (e.g. phases of fertilization, neurulation)
+                - Question 3: Comparative Difference style (e.g. Growth vs Differentiation, Vasculogenesis vs Angiogenesis)
+                - Question 4: Derivatives / Layer style (e.g. Derivatives of mesoderm, ectoderm)
+                - Question 5: Potency or implantation style
+                
+                For each question, assign dynamic score points (e.g., 5 or 10 marks totaling to 35 marks).
+                Provide verified scientific answers in both English and Kurdish.
+            `;
+
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "ARRAY",
+                        description: "List of exactly 5 embryological practice questions",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                id: { type: "NUMBER" },
+                                type: { type: "STRING" }, // "Definition", "Explanation", "Difference"
+                                question: { type: "STRING" },
+                                points: { type: "NUMBER" },
+                                englishKeyAnswer: { type: "STRING" },
+                                kurdishKeyAnswer: { type: "STRING" }
+                            },
+                            required: ["id", "type", "question", "points", "englishKeyAnswer", "kurdishKeyAnswer"]
+                        }
+                    }
+                }
+            };
+
+            const model = "gemini-3-flash-preview";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const jsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                
+                if (jsonText) {
+                    currentExamData = JSON.parse(jsonText);
+                    renderExamQuestions(currentExamData);
+                    loader.classList.add('hidden');
+                    examForm.classList.remove('hidden');
+                } else {
+                    throw new Error("Structured exam data returned empty");
+                }
+            } catch (err) {
+                console.error(err);
+                loader.classList.add('hidden');
+                configPanel.classList.remove('hidden');
+                alert("Failed to compile custom exam papers. Please retry.");
+            }
+        }
+
+        function renderExamQuestions(questions) {
+            const container = document.getElementById('exam-questions-container');
+            container.innerHTML = "";
+
+            questions.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-50 border border-slate-200 rounded-xl p-5 md:p-6 space-y-3";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <span class="bg-indigo-100 text-indigo-700 text-[10px] font-extrabold px-2.5 py-1 rounded uppercase tracking-wider">${q.type}</span>
+                        <span class="text-xs font-bold text-slate-500">${q.points} Marks</span>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-900">${idx + 1}. ${escapeHTML(q.question)}</h4>
+                    <div class="space-y-2">
+                        <label class="block text-xs font-semibold text-slate-500">Your Academic Response:</label>
+                        <textarea name="answer-${q.id}" rows="3" placeholder="Draft your answer here in English..." class="w-full bg-white border border-slate-300 rounded-lg p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 transition" required></textarea>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function resetExam() {
+            document.getElementById('exam-form').classList.add('hidden');
+            document.getElementById('exam-result-panel').classList.add('hidden');
+            document.getElementById('exam-config-panel').classList.remove('hidden');
+            currentExamData = [];
+        }
+
+        async function gradeMockExam(event) {
+            event.preventDefault();
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalHTML = submitBtn.innerHTML;
+            submitBtn.innerHTML = `<i class="fa-solid fa-circle-notch animate-spin mr-1"></i> Analyzing Answers...`;
+            submitBtn.disabled = true;
+
+            // Gather Student responses
+            const studentAnswers = currentExamData.map(q => {
+                const val = event.target.querySelector(`[name="answer-${q.id}"]`).value;
+                return {
+                    id: q.id,
+                    question: q.question,
+                    points: q.points,
+                    englishKeyAnswer: q.englishKeyAnswer,
+                    studentAnswer: val
+                };
+            });
+
+            // Call Gemini to grade the responses
+            const systemPrompt = "Act as Professor Zana H. Ibrahim. Grade the student answers against the Key Answers accurately.";
+            const userPrompt = `
+                Below is a student's answer sheet for Second Stage Embryology. Grade each question strictly on its assigned point value.
+                Provide constructive bilingual feedback for each and return a final calculated total grade out of 35 points.
+                
+                Exam Questions and Responses:
+                ${JSON.stringify(studentAnswers, null, 2)}
+            `;
+
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            totalScore: { type: "NUMBER" },
+                            passing: { type: "BOOLEAN" },
+                            generalFeedback: { type: "STRING" },
+                            questionGrading: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        id: { type: "NUMBER" },
+                                        scoreEarned: { type: "NUMBER" },
+                                        feedbackEnglish: { type: "STRING" },
+                                        feedbackKurdish: { type: "STRING" }
+                                    },
+                                    required: ["id", "scoreEarned", "feedbackEnglish", "feedbackKurdish"]
+                                }
+                            }
+                        },
+                        required: ["totalScore", "passing", "generalFeedback", "questionGrading"]
+                    }
+                }
+            };
+
+            const model = "gemini-3-flash-preview";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const jsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (jsonText) {
+                    const gradingReport = JSON.parse(jsonText);
+                    renderGradingReport(gradingReport);
+                } else {
+                    throw new Error("Grading report returned empty");
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Failed to grade current exam batch. Connection was lost.");
+            } finally {
+                submitBtn.innerHTML = originalHTML;
+                submitBtn.disabled = false;
+            }
+        }
+
+        function renderGradingReport(report) {
+            const panel = document.getElementById('exam-result-panel');
+            const iconBox = document.getElementById('result-icon-container');
+            const scoreText = document.getElementById('result-score-text');
+            const detailsBox = document.getElementById('result-feedback-details');
+
+            panel.classList.remove('hidden');
+
+            if (report.passing) {
+                iconBox.className = "w-12 h-12 rounded-full flex items-center justify-center text-xl bg-emerald-100 text-emerald-700";
+                iconBox.innerHTML = `<i class="fa-solid fa-square-poll-vertical"></i>`;
+                scoreText.innerHTML = `Outstanding! Passed with ${report.totalScore} / 35 marks`;
+                scoreText.className = "text-sm font-bold text-emerald-700";
+            } else {
+                iconBox.className = "w-12 h-12 rounded-full flex items-center justify-center text-xl bg-amber-100 text-amber-700";
+                iconBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i>`;
+                scoreText.innerHTML = `Needs improvement. Score: ${report.totalScore} / 35 marks`;
+                scoreText.className = "text-sm font-bold text-amber-700";
+            }
+
+            let feedbackHTML = `
+                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                    <p class="font-semibold text-slate-800">Overall Professor Feedback:</p>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHTML(report.generalFeedback)}</p>
+                </div>
+                <div class="space-y-3">
+                    <p class="font-bold text-xs text-slate-500 uppercase tracking-wider">Breakdown by Question:</p>
+            `;
+
+            report.questionGrading.forEach((g, index) => {
+                const originalQ = currentExamData.find(q => q.id === g.id) || {};
+                feedbackHTML += `
+                    <div class="bg-white p-4 rounded-xl border border-slate-200/80 space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-bold text-slate-700">Question ${index + 1}</span>
+                            <span class="font-extrabold ${g.scoreEarned > 0 ? 'text-emerald-600' : 'text-red-500'} bg-slate-50 px-2 py-0.5 rounded">${g.scoreEarned} / ${originalQ.points || 0} Marks</span>
+                        </div>
+                        <p class="text-xs text-slate-500 italic mt-1">"${escapeHTML(originalQ.question)}"</p>
+                        <div class="text-xs pt-2 border-t border-slate-100 space-y-1">
+                            <p class="text-slate-700"><strong>Academic Review:</strong> ${escapeHTML(g.feedbackEnglish)}</p>
+                            <p class="text-emerald-700 font-kurdish dir-rtl"><strong>تێبینی مامۆستا:</strong> ${escapeHTML(g.feedbackKurdish)}</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            feedbackHTML += `</div>`;
+            detailsBox.innerHTML = feedbackHTML;
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+
+        /* ------------------ DIAGRAM VISUALIZER GENERATION (IMAGEN) ------------------ */
+        function setVisualPrompt(text) {
+            document.getElementById('visualizer-input').value = text;
+            document.getElementById('visualizer-input').focus();
+        }
+
+        async function generateVisualDiagram() {
+            const promptInput = document.getElementById('visualizer-input');
+            const promptText = promptInput.value.trim();
+            if (!promptText) return;
+
+            const boxInitial = document.getElementById('visualizer-initial');
+            const spinner = document.getElementById('visualizer-spinner');
+            const visualImg = document.getElementById('visualizer-img');
+
+            boxInitial.classList.add('hidden');
+            visualImg.classList.add('hidden');
+            spinner.classList.remove('hidden');
+
+            const payload = {
+                instances: [{
+                    prompt: `A beautiful high-detail medical textbook schematic chart, scientific illustration, crisp resolution, annotated labeled diagram: ${promptText}`
+                }],
+                parameters: {
+                    sampleCount: 1,
+                    aspectRatio: "1:1"
+                }
+            };
+
+            const model = "imagen-4.0-generate-001";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:predict?key=${apiKey}`;
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const base64Bytes = result?.predictions?.[0]?.bytesBase64Encoded;
+
+                if (base64Bytes) {
+                    visualImg.src = `data:image/png;base64,${base64Bytes}`;
+                    spinner.classList.add('hidden');
+                    visualImg.classList.remove('hidden');
+                } else {
+                    throw new Error("Graphics predictions array returned empty");
+                }
+            } catch (err) {
+                console.error(err);
+                spinner.classList.add('hidden');
+                boxInitial.classList.remove('hidden');
+                alert("Failed to render graphical schematic. Check your connectivity.");
+            }
+        }
+
+
+        /* ------------------ TEXT PARSING & ESCAPE HELPERS ------------------ */
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        function escapeTextForSpeaker(text) {
+            return text.replace(/[`"'\\]/g, '\\$&').replace(/\n/g, ' ');
+        }
+
+        function markdownToHTML(text) {
+            // Very simple secure markdown parser for basic bolding and bullet list styling
+            let formatted = escapeHTML(text);
+            formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            formatted = formatted.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            formatted = formatted.replace(/^\s*-\s+(.*?)$/gm, '<li class="ml-4 list-disc">$1</li>');
+            formatted = formatted.replace(/\n/g, '<br>');
+            return formatted;
+        }
+    </script>
+</body>
+</html>
